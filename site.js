@@ -150,10 +150,16 @@
   function classifyLink(link) {
     const href = link.getAttribute('href') || '';
     if (!href) return null;
+    if (link.hasAttribute('data-briefing')) return 'briefing_request_click';
     if (link.hasAttribute('data-consult-email')) return 'consultation_email_click';
     if (href.startsWith('mailto:')) return 'contact_email_click';
     let url;
     try { url = new URL(href, document.baseURI); } catch (_) { return null; }
+    if (url.origin === window.location.origin) {
+      if (url.pathname === '/self-check.html') return 'self_check_click';
+      if (url.pathname === '/crd-demonstration.html') return 'crd_demo_click';
+      if (url.pathname === '/downloads/crd-sample.pdf') return 'crd_sample_download';
+    }
     if (url.pathname.toLowerCase().endsWith('.pdf') || link.hasAttribute('download')) return 'asset_download';
     if (url.hostname === 'crd.cutlinecompliance.com') return 'crd_portal_click';
     if (url.origin === window.location.origin) {
@@ -190,6 +196,80 @@
       clearConsent();
       buildConsentBanner();
     });
+  }
+
+  function initSelfCheck() {
+    const root = document.querySelector('#cx-check');
+    if (!root) return;
+    const get = id => document.getElementById('cx-' + id);
+    const steps = get('steps');
+    const result = get('result');
+    const fields = [...steps.querySelectorAll('fieldset')];
+    let current = 0;
+    let started = false;
+    const selected = f => f.querySelector('input:checked');
+    const render = focus => {
+      fields.forEach((f,i) => { f.hidden = current !== i; });
+      get('error').textContent = '';
+      get('prev').hidden = current === 0;
+      get('next').textContent = current === fields.length - 1 ? 'See discussion prompts' : 'Next question';
+      if (focus) {
+        const field = fields[current];
+        (selected(field) || field.querySelector('input')).focus({ preventScroll: true });
+        root.scrollIntoView({block:'start'});
+      }
+    };
+    steps.querySelector('.cl-actions').hidden = false;
+    render(false);
+    steps.addEventListener('change', () => {
+      get('error').textContent = '';
+      if (!started) { started = true; track('self_check_start'); }
+    });
+    get('prev').onclick = () => { if (current) current--; render(true); };
+    get('next').onclick = () => {
+      if (!selected(fields[current])) {
+        get('error').textContent = 'Choose Yes, No or Unsure before continuing.';
+        fields[current].querySelector('input').focus();
+        return;
+      }
+      if (current < fields.length - 1) { current++; render(true); return; }
+      const topics = fields.map(f => selected(f).value !== '1');
+      const clear = !topics.some(Boolean);
+      get('summary').textContent = clear
+        ? 'You reported no examples this month. That cannot confirm readiness. Use these two questions to check your impression against daily work.'
+        : 'These prompts cover the areas where you answered Yes or Unsure. Ask for a recent example from each shift.';
+      result.querySelectorAll('article').forEach((a,i) => { a.hidden = clear ? i > 1 : !topics[i]; });
+      steps.hidden = true;
+      result.hidden = false;
+      result.querySelector('h2').focus({preventScroll:true});
+      root.scrollIntoView({block:'start'});
+      track('self_check_complete');
+    };
+    get('print').onclick = () => window.print();
+    get('reset').onclick = () => {
+      root.querySelectorAll('input').forEach(i => { i.checked = false; });
+      current = 0; started = false; result.hidden = true; steps.hidden = false; render(true);
+    };
+  }
+
+  function initWeeklyPrompt() {
+    const title = document.getElementById('weekly-topic');
+    if (!title) return;
+    const topics = [
+      [title.textContent, document.getElementById('weekly-prompt').textContent],
+      ['What happens when the shift lead is away?', 'Ask two teammates who can pause work. Compare their answers with the written procedure.'],
+      ['When did a record last change a decision?', 'Pick a completed check and ask who reviewed it and what they learned.'],
+      ['Which temporary fix has become routine?', 'Think of one workaround and recall when the team last discussed whether it was still needed.'],
+      ['What would a new hire learn by watching?', 'Compare what a new employee sees during a rush with what training describes.'],
+      ['Which near miss stayed on the floor?', 'Recall a problem caught just in time. Who else learned from it?'],
+      ['What disappears in a monthly total?', 'Choose one summary number. Which differences between shifts could that number conceal?'],
+      ['How does the team know a change lasted?', 'Think of a recent process change. What would the next shift see if the old habit returned?']
+    ];
+    const now = new Date();
+    const week = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026,11,14)) / 604800000);
+    const topic = topics[((week % topics.length) + topics.length) % topics.length];
+    title.textContent = topic[0];
+    document.getElementById('weekly-prompt').textContent = topic[1];
   }
 
   function initYear() {
@@ -238,6 +318,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     initFooterLogo();
     initYear();
+    initSelfCheck();
+    initWeeklyPrompt();
     initNavigation();
     initSmoothAnchors();
     initConsent();
