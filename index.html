@@ -57,6 +57,7 @@
         "@id": "https://cutlinecompliance.com/#founder",
         "name": "Jesse Stanley",
         "jobTitle": "Founder and researcher",
+        "image": "https://cutlinecompliance.com/jesse-stanley.webp",
         "url": "https://cutlinecompliance.com/#founder"
       }
     },
@@ -88,6 +89,18 @@
   ]
 }
   </script>
+  <style>
+    #founder {scroll-margin-top: 6rem}
+    #founder {scroll-margin-top:92px}
+    .cc-founder {display:grid;grid-template-columns:minmax(220px, 31%) minmax(0,1fr);gap:clamp(1.8rem,5vw,4rem);align-items:center;max-width:1040px}
+    .cc-founder img {display:block;width:100%;height:auto;border-radius:14px}
+    .cc-founder .cx-narrow h2 {margin-top:.45rem}
+    .cc-founder .cl-label {color:#a50d29}
+    @media(max-width:740px){
+      .cc-founder {grid-template-columns:1fr;gap:1.5rem}
+      .cc-founder img {width:min(72%,260px);margin-inline:auto}
+    }
+  </style>
 </head>
 
 <body id="top" data-site-version="3.0">
@@ -342,7 +355,9 @@
       </div>
     </section>
 
-    <section class="section" id="founder"><div class="container cx-narrow"><p class="cl-label">ABOUT THE FOUNDER</p><h2>Jesse Stanley</h2><p><strong>Founder and researcher, Cutline Compliance</strong></p><p>Jesse founded Cutline to explore a question that shows up in food businesses of every size. When the records look right, how can leaders tell whether the work matches them?</p><p>His work connects the decisions employees make under pressure with what managers can see in reports. Cutline publishes independent research, explains the limits of its findings and keeps education separate from regulatory decisions.</p><a class="link-inline" href="/intelligence/#briefing">Explore the Cutline Intelligence Briefing →</a></div></section>
+    <section class="section" id="founder"><div class="container cc-founder">
+        <img src="/jesse-stanley.webp" width="720" height="900" alt="Jesse Stanley, founder of Cutline Compliance" loading="lazy" decoding="async">
+        <div class="cx-narrow"><p class="cl-label">ABOUT THE FOUNDER</p><h2>Jesse Stanley</h2><p><strong>Founder and researcher, Cutline Compliance</strong></p><p>Jesse founded Cutline to explore a question that shows up in food businesses of every size. When the records look right, how can leaders tell whether the work matches them?</p><p>His work connects the decisions employees make under pressure with what managers can see in reports. Cutline publishes independent research, explains the limits of its findings and keeps education separate from regulatory decisions.</p><a class="link-inline" href="/intelligence/#briefing">Explore the Cutline Intelligence Briefing →</a></div></div></section>
     <section id="contact" class="section contact-section">
       <div class="container contact-grid">
         <div>
