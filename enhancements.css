@@ -445,3 +445,33 @@ details p{color:#62666d}
 .disclosure-box strong{color:#111 !important}
 .publication-access{background:#fff7f8 !important;border-color:rgba(200,16,46,.28) !important}
 .publication-access p{color:#42474e !important}
+
+/* Readiness and introductory consultation */
+.cl-intro,.cl-consult{padding:clamp(2.2rem,5vw,5rem) 0;background:#fff;color:#15181d}
+.cl-split{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem)}
+.cl-intro h1{font-size:clamp(2.4rem,4.35vw,4.6rem);line-height:1.03;letter-spacing:-.048em;margin:.65rem 0 1.2rem;color:#111;max-width:19ch}
+.cl-intro h1 span{color:#b10e29}
+.cl-intro p,.cl-consult p,.cl-choices p,.cl-example li{font-size:1.06rem;line-height:1.56;margin:.85rem 0;color:#333b44}
+.cl-intro h2,.cl-consult h2,.cl-request h3,.cl-choices h3{font-weight:800;letter-spacing:-.032em;line-height:1.13;margin:.6rem 0}
+.cl-intro h2,.cl-request h3,.cl-choices h3{font-size:clamp(1.32rem,2vw,2rem)}
+.cl-consult h2{color:white;font-size:clamp(2rem,3.8vw,3.4rem)}
+.cl-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.35rem}
+.cl-actions .btn,.cl-request .btn{white-space:normal;text-align:center;max-width:100%;line-height:1.3}
+.cl-example,.cl-request,.cl-choices article{background:white;border:1px solid #d8dce0;border-top:4px solid #c8102e;border-radius:12px;padding:clamp(1.2rem,2.5vw,2.35rem);color:#111}
+.cl-example{background:#f6f7f8}
+.cl-example ol{padding-left:1.3rem}
+.cl-example li::marker{color:#ad0c26;font-weight:800}
+.cl-split .cl-label,.cl-choices .cl-label,#products .cl-label{font-size:.77rem;font-weight:800;letter-spacing:.1em;line-height:1.5;color:#a40c25;margin:0 0 .8rem}
+.cl-example a,.cl-choices a,.cl-small a{color:#a60d27;font-weight:750;text-decoration:underline;text-underline-offset:.2em}
+.cl-consult{background:#0b192a}
+.cl-consult .cl-split>div:first-child p{color:#f3f5fa}
+.cl-consult .cl-split>div:first-child .cl-label{color:#ffabb8}
+.cl-request .cl-address{overflow-wrap:anywhere;font-weight:700}
+.cl-request .cl-small,#products .cl-small{font-size:.93rem;margin-top:1.2rem}
+.cl-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.cl-choices article{display:flex;flex-direction:column;padding:1.4rem}
+.cl-choices article>a{margin-top:auto;padding-top:.85rem}
+.cl-choices article+article{border-top-color:#1b364d}
+#consultation,#crd,#about,#products,#eligibility,#crd-boundaries{scroll-margin-top:6.5rem}
+@media(max-width:960px){.cl-split,.cl-choices{grid-template-columns:minmax(0,1fr)}.cl-intro h1{max-width:23ch}.cl-intro p{font-size:1rem}}
+@media(max-width:560px){.cl-actions .btn{width:100%}.cl-intro h1{font-size:clamp(2rem,9vw,2.9rem)}.cl-actions{gap:.55rem}.cl-intro{padding-top:1.65rem}}
