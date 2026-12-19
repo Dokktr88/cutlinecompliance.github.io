@@ -152,10 +152,16 @@
     const href = link.getAttribute('href') || '';
     if (!href) return null;
     if (href.startsWith('mailto:')) return 'contact_email_click';
-    if (href.includes('crd.cutlinecompliance.com')) return 'crd_portal_click';
-    if (href.includes('learning-hub.html') || href.startsWith('/academy')) return 'academy_click';
-    if (href.includes('/intelligence/')) return 'intelligence_click';
-    if (href.toLowerCase().endsWith('.pdf') || link.hasAttribute('download')) return 'asset_download';
+    let url;
+    try { url = new URL(href, document.baseURI); } catch (_) { return null; }
+    if (url.pathname.toLowerCase().endsWith('.pdf') || link.hasAttribute('download')) return 'asset_download';
+    if (url.hostname === 'crd.cutlinecompliance.com') return 'crd_portal_click';
+    if (url.origin === window.location.origin) {
+      if (url.pathname === '/services.html' && url.hash === '#crd') return 'crd_details_click';
+      if (url.pathname === '/ethics.html' && ['#crd-boundaries', '#eligibility'].includes(url.hash)) return 'eligibility_review';
+      if (url.pathname === '/learning-hub.html' || url.pathname.startsWith('/academy')) return 'academy_click';
+      if (/^\/intelligence(?:\/|$)/.test(url.pathname)) return 'intelligence_click';
+    }
     if (href.includes('youtube.com')) return 'youtube_click';
     if (href.includes('linkedin.com')) return 'linkedin_click';
     return null;
