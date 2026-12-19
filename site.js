@@ -302,7 +302,24 @@
     }
   }
 
+  function initFooterLogo() {
+    const logo = document.querySelector('img.footer-logo');
+    if (!logo) return;
+    function showWordmark() {
+      const name = document.createElement('strong');
+      name.textContent = logo.alt;
+      name.style.color = '#fff';
+      logo.replaceWith(name);
+    }
+    if (logo.complete) {
+      if (!logo.naturalWidth) showWordmark();
+    } else {
+      logo.addEventListener('error', showWordmark, { once: true });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    initFooterLogo();
     initYear();
     initNavigation();
     initSmoothAnchors();
