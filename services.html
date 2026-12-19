@@ -24,11 +24,114 @@
   <meta name="theme-color" content="#FFFFFF" />
 
   <link rel="stylesheet" href="styles.css?v=26" />
-  <link rel="stylesheet" href="/enhancements.css?v=4" />
+  <link rel="stylesheet" href="/enhancements.css?v=5" />
   <link rel="icon" type="image/png" sizes="16x16" href="cutline-favicon-16x16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="cutline-favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="cutline-apple-touch-icon-180x180.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://cutlinecompliance.com/services.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cutlinecompliance.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Products",
+          "item": "https://cutlinecompliance.com/services.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://cutlinecompliance.com/services.html#crd",
+      "name": "Compliance Readiness Diagnosis",
+      "url": "https://cutlinecompliance.com/services.html#crd",
+      "description": "Self-guided food safety readiness assessment and report for eligible users.",
+      "provider": {
+        "@id": "https://cutlinecompliance.com/#organization"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Single CRD report",
+          "price": 197,
+          "priceCurrency": "USD",
+          "url": "https://cutlinecompliance.com/services.html#crd",
+          "description": "One official readiness report."
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly CRD subscription",
+          "price": 397,
+          "priceCurrency": "USD",
+          "url": "https://cutlinecompliance.com/services.html#crd",
+          "description": "Monthly subscription with up to four reports per billing cycle.",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 397,
+            "priceCurrency": "USD",
+            "billingDuration": "P1M"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://cutlinecompliance.com/services.html#consultation",
+      "name": "Free introductory consultation",
+      "url": "https://cutlinecompliance.com/services.html#consultation",
+      "description": "A general conversation about learning goals, eligibility and product fit. USDA-FSIS regulated establishments may discuss public education only.",
+      "provider": {
+        "@id": "https://cutlinecompliance.com/#organization"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Introductory consultation",
+          "price": 0,
+          "priceCurrency": "USD",
+          "url": "https://cutlinecompliance.com/services.html#consultation",
+          "description": "Request a time by email. No purchase required."
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://cutlinecompliance.com/services.html#webpage",
+      "url": "https://cutlinecompliance.com/services.html",
+      "name": "Food Safety Readiness Report & Free Consultation | Cutline Compliance",
+      "isPartOf": {
+        "@id": "https://cutlinecompliance.com/#website"
+      },
+      "publisher": {
+        "@id": "https://cutlinecompliance.com/#organization"
+      },
+      "inLanguage": "en-US",
+      "breadcrumb": {
+        "@id": "https://cutlinecompliance.com/services.html#breadcrumb"
+      },
+      "mainEntity": [
+        {
+          "@id": "https://cutlinecompliance.com/services.html#crd"
+        },
+        {
+          "@id": "https://cutlinecompliance.com/services.html#consultation"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 
 <body id="top">
@@ -56,6 +159,8 @@
   </header>
 
   <main id="main">
+    <nav class="cc-trail" aria-label="Breadcrumb"><ol class="container"><li><a href="/">Home</a></li><li aria-current="page">Products</li></ol></nav>
+
     <section class="cl-intro">
       <div class="container cl-split">
         <div>
