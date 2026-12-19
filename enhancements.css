@@ -518,3 +518,25 @@ details p{color:#62666d}
 .cc-trail a{color:#99304a;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .cc-trail a:focus-visible{outline:2px solid #154c76;outline-offset:3px}
 @media print{.cc-trail{display:none}}
+
+.ins-story{padding-block:clamp(2rem,5vw,4.8rem);color:#192739}
+.ins-story h1{max-width:27ch;color:#101a28;font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.04em;line-height:1.08;margin:1rem 0}
+.ins-story p,.ins-story li,.ins-story dd{line-height:1.7;color:#2e3b4b}
+.ins-story .lead{max-width:68ch;font-size:1.22rem;font-weight:550}
+.ins-story .cl-label,#insights .cl-label{font-size:.82rem;font-weight:800;color:#a50d29;letter-spacing:.08em}
+.ins-story a:not(.btn){color:#9e0d27;text-decoration:underline;text-underline-offset:.2em;font-weight:650}
+.ins-story .ins-date,.ins-story .ins-source{font-size:.9rem;color:#526277}
+.ins-story .ins-date{padding-bottom:1.2rem;border-bottom:1px solid #ccd6dd}
+.ins-story h2{margin:2rem 0 .6rem;font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;color:#101e31}
+.ins-story .cl-example,.ins-sheet,.ins-case{margin:1.5rem 0;padding:clamp(1rem,3vw,2rem);border-radius:12px;background:#f3f6f8;border:1px solid #d3dce1}
+.ins-story .cl-example h2,.ins-sheet h3,.ins-case h3{margin-top:0}
+.ins-story blockquote{border-left:4px solid #bf102d;padding:.7rem 1.25rem;margin:1.6rem 0;font-weight:700;font-size:1.25rem}
+.ins-story dt{font-weight:800;margin-top:1rem}.ins-story dd{margin:0}
+.ins-story ol{padding-left:1.4rem}.ins-story li{margin-bottom:1rem}
+.ins-sheet li div{border-bottom:1px solid #98a6b5;height:1.8rem}
+.ins-story .btn{white-space:normal;cursor:pointer;text-align:center}
+@media print{
+ body:has(.ins-sheet) :is(header,footer,.consent-banner,.cc-trail),body:has(.ins-sheet) .ins-story>:not(.ins-sheet){display:none!important}
+ body:has(.ins-sheet) .ins-story,.ins-sheet{margin:0;padding:0;background:white;border:0;width:100%;max-width:none}
+ .ins-sheet li{font-size:11pt;line-height:1.35;break-inside:avoid}.ins-sheet li div{height:2.4rem}
+}

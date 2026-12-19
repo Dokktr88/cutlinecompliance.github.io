@@ -156,6 +156,7 @@
     let url;
     try { url = new URL(href, document.baseURI); } catch (_) { return null; }
     if (url.origin === window.location.origin) {
+      if (url.pathname.startsWith('/insights/')) return 'insights_click';
       if (url.pathname === '/self-check.html') return 'self_check_click';
       if (url.pathname === '/crd-demonstration.html') return 'crd_demo_click';
       if (url.pathname === '/downloads/crd-sample.pdf') return 'crd_sample_download';
@@ -320,6 +321,11 @@
     initYear();
     initSelfCheck();
     initWeeklyPrompt();
+    const printSheet = document.getElementById('print-sheet');
+    if (printSheet) printSheet.addEventListener('click', () => {
+      track('handover_print_click');
+      window.print();
+    });
     initNavigation();
     initSmoothAnchors();
     initConsent();
