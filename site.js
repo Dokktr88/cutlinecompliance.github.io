@@ -199,6 +199,54 @@
     });
   }
 
+
+  function initReview(){
+    const form=document.getElementById('review-form');
+    if(!form)return;
+    const rows=Array.from(form.querySelectorAll('fieldset'));
+    const result=document.getElementById('review');
+    const error=document.getElementById('err');
+    const progress=document.getElementById('answered');
+    const answer=row=>row.querySelector('input:checked');
+    let started=false,done=false;
+    const record=name=>track(name,{page_path:location.pathname});
+    function update(){
+      result.hidden=true;
+      error.textContent='';
+      progress.textContent=rows.filter(answer).length+' of '+rows.length+' answered';
+    }
+    update();
+    form.addEventListener('change',()=>{
+      if(!started)record('review_start');
+      started=true;update();
+    });
+    form.addEventListener('reset',()=>{
+      started=false;done=false;setTimeout(update,0);
+    });
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const missing=rows.find(row=>!answer(row));
+      if(missing){
+        error.textContent='Choose one answer for each question. Use Unsure when evidence is missing.';
+        missing.scrollIntoView({block:'center'});missing.querySelector('input').focus({preventScroll:true});return;
+      }
+      const list=result.querySelector('ol');list.replaceChildren();
+      for(const row of rows){
+        const choice=answer(row).value;
+        if(choice==='Yes')continue;
+        const li=document.createElement('li');
+        li.textContent=choice+' — '+row.dataset.prompt;list.append(li);
+      }
+      if(!list.children.length){
+        const li=document.createElement('li');
+        li.textContent='You answered yes throughout. Ask someone from another shift to repeat the review independently and compare evidence.';
+        list.append(li);
+      }
+      result.hidden=false;result.focus({preventScroll:true});result.scrollIntoView({block:'start'});
+      if(!done)record('review_complete');done=true;
+    });
+    document.getElementById('print-review').onclick=()=>{record('review_print_click');window.print()};
+  }
   function initSelfCheck() {
     const root = document.querySelector('#cx-check');
     if (!root) return;
@@ -320,6 +368,7 @@
     initFooterLogo();
     initYear();
     initSelfCheck();
+    initReview();
     initWeeklyPrompt();
     const printSheet = document.getElementById('print-sheet');
     if (printSheet) printSheet.addEventListener('click', () => {
